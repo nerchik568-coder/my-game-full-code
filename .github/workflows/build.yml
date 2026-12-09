@@ -1,0 +1,17 @@
+name: Build EXE
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build App
+        run: npx pake-cli ./index.html --name "PawnHero" --use-local-file
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: pawnhero-exe
+          path: "*.exe"
